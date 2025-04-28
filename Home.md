@@ -1,4 +1,4 @@
-1. Introdução (Home)
+# Introdução (Home)
   * Descreva em linhas gerais o que é o sistema e o que ele faz
   * Apresente uma motivação para o software desenvolvido: por que você escolheu desenvolver este software?
   * (Opcional) Coloque alguns prints das telas do sistema
