@@ -1,6 +1,6 @@
 # Introdução (Home)
 
-<img src="https://github.com/kaioMx/Agenda_Telefonica_POO2/blob/main/agenda.jpg" width="300"> 
+<img src="https://github.com/kaioMx/Agenda_Telefonica_POO2/blob/main/img/agenda.jpg" width="300"> 
 
 `Nobre Agenda` é um projeto desenvolvido para a disciplina de Programação Orientada a Objetos II (POO2), com o objetivo de consolidar e aplicar os conceitos aprendidos ao longo da matéria em um projeto prático.
 O sistema consiste em uma agenda de contatos no ambiente Android, permitindo ao usuário:
