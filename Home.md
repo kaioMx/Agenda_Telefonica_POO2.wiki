@@ -1,4 +1,22 @@
 # Introdução (Home)
+
+<img src="https://github.com/kaioMx/Agenda_Telefonica_POO2/blob/main/agenda.jpg" width="300"> 
+
+`Nobre Agenda` é um projeto desenvolvido para a disciplina de Programação Orientada a Objetos II (POO2), com o objetivo de consolidar e aplicar os conceitos aprendidos ao longo da matéria em um projeto prático.
+O sistema consiste em uma agenda de contatos no ambiente Android, permitindo ao usuário:
+- Adicionar novos contatos,
+- Visualizar informações detalhadas de cada contato,
+- Editar dados de contatos já existentes,
+- Excluir contatos indesejados,
+- Pesquisar contatos dinamicamente por nome, telefone ou e-mail, ARRUMA AQUI KAIÃO 
+- Atualizar a lista de contatos na tela.
+
+Além disso, todas as operações de banco de dados são realizadas utilizando a biblioteca Room de forma segura, garantindo a performance e fluidez do aplicativo.
+Foi escolhido trabalhar com o Room porque ele já está integrado ao Android Studio, sendo baseado no SQLite, que é o sistema de banco de dados nativo do Android.
+O SQLite é utilizado justamente por ser leve e adequado a aplicações móveis, que precisam de desempenho otimizado.
+Com isso, utilizando o Room, é possível acessar o banco de dados tanto no emulador quanto em dispositivos físicos, pois o SQLite já está incorporado ao próprio sistema operacional Android.
+Dessa forma, o Room torna-se uma solução mais viável, prática e eficiente para persistência de dados em aplicações Android.
+
   * Descreva em linhas gerais o que é o sistema e o que ele faz
   * Apresente uma motivação para o software desenvolvido: por que você escolheu desenvolver este software?
   * (Opcional) Coloque alguns prints das telas do sistema
