@@ -25,10 +25,42 @@ DICA: Crie uma logo para seu sistema e adicione nesta seção. A imagem enriquec
   * Descreva cada padrão de projeto utilizado no contexto do software
   * Para cada padrão de projeto utilizado, forneça um snippet (trecho de código) que o utiliza
 
-## * Factory
+## Factory
 O padrão Factory foi utilizado para centralizar a criação de objetos de contato no projeto. Com ele, encapsulamos a lógica de instanciamento de um novo contato, garantindo que todos sejam criados de forma padronizada. Isso facilita futuras alterações na estrutura dos objetos, já que qualquer mudança precisa ser feita apenas na "fábrica". Além disso, esse padrão melhora a organização do código, separando a responsabilidade da criação dos objetos da lógica de exibição e interação da interface.
-![image](https://github.com/user-attachments/assets/c05ae363-4164-49b9-8ef5-7c49b0ca89cb)
 
+<img src= "https://github.com/user-attachments/assets/c05ae363-4164-49b9-8ef5-7c49b0ca89cb" width="800"> 
+
+
+## Adapter
+O padrão Adapter foi utilizado no projeto para **adaptar a lista de objetos do tipo `Contato` e transformá-los em itens visuais para exibição na interface**, especificamente na `ListView`. Através de um `ContatoAdapter` customizado, conseguimos criar um layout personalizado para cada item da lista, tornando possível controlar como cada nome, telefone e email é exibido. Essa separação entre dados e apresentação melhora a legibilidade e manutenibilidade do código, além de seguir o princípio de responsabilidade única. Esse padrão é essencial em projetos Android que trabalham com listas dinâmicas e bancos de dados.
+<img src= "https://github.com/user-attachments/assets/21c79759-23ba-4493-a42f-7cdce50b625b" width="600"> 
+
+
+## Strategy
+O padrão Strategy foi utilizado no projeto para **definir uma forma flexível de buscar contatos na agenda**. Atualmente, foi implementada apenas a busca por nome, através da estratégia `BuscarPorNome`, mas o sistema já está estruturado para receber outras estratégias de busca no futuro (como por telefone ou email). Cada lógica de busca é encapsulada em uma classe que implementa a interface `BuscaStrategy`. Essa organização permite que novas formas de busca sejam adicionadas sem alterar o funcionamento das existentes, seguindo o **Open/Closed Principle** e facilitando a expansão e manutenção do projeto.
+```java
+// Interface da estratégia
+public interface BuscaStrategy {
+    List<Contato> buscar(List<Contato> contatos, String termo);
+}
+```
+
+```java
+// Estratégia concreta: busca por nome
+public class BuscarPorNome implements BuscaStrategy {
+
+    @Override
+    public List<Contato> buscar(List<Contato> contatos, String termo) {
+        List<Contato> resultado = new ArrayList<>();
+        for (Contato contato : contatos) {
+            if (contato.getNome().toLowerCase().contains(termo.toLowerCase())) {
+                resultado.add(contato);
+            }
+        }
+        return resultado;
+    }
+}
+```
 
 
 3. Princípios de Projeto
