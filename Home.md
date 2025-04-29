@@ -38,7 +38,8 @@ public class ContatoFactory {
         SUCESSO
     }
 
-    public static ResultadoCriacao criarContato(String nome, String telefone, String email, BancoDados bd, Runnable callback) {
+    public static ResultadoCriacao criarContato(String nome, String telefone, String email,
+ BancoDados bd, Runnable callback) {
 
         if (isNullOrEmpty(nome) || isNullOrEmpty(telefone) || isNullOrEmpty(email)){
             return ResultadoCriacao.NOME_INVALIDO;
