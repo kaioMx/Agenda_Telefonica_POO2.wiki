@@ -39,11 +39,11 @@ Embora, na prática, tenha sido utilizada principalmente a separação entre Mod
    <img src="https://github.com/kaioMx/Agenda_Telefonica_POO2/blob/main/img/camadas.png" height="300">
 </p>
 
-- **Gerenciamento de Threads (usando ExecutorService):** Threads, de forma geral, funcionam como linhas de execução independentes, permitindo que múltiplas tarefas sejam realizadas simultaneamente. Se mal gerenciadas, podem causar problemas como travamentos, consumo excessivo de memória e o erro conhecido como ANR (Application Not Responding).  Para evitar isso, é considerado uma boa prática executar tarefas longas (como serviços no banco de dados) em threads de background. É justamente para isso que o ExecutorService é utilizado, ele permite gerenciar essas threads de forma segura e eficiente, garantindo que operações mais pesadas não afetem a fluidez da interface do usuário.
+- **Gerenciamento de Threads (usando ExecutorService):** Threads, de forma geral, funcionam como linhas de execução independentes, permitindo que múltiplas tarefas sejam realizadas simultaneamente. Se mal gerenciadas, podem causar problemas como travamentos, consumo excessivo de memória e o erro conhecido como ANR (Application Not Responding).  Para evitar isso, é considerado uma boa prática executar tarefas longas (como serviços no banco de dados) em threads de background. É justamente para isso que o ExecutorService é utilizado, ele permite gerenciar essas threads de forma segura e eficiente, garantindo que operações mais pesadas não afetem a fluidez da interface do usuário
 
-- **Interação com o Usuário (AlertDialog, ListView):** O aplicativo oferece uma interface simples e funcional utilizando ListView para exibição dos contatos em formato de lista. Já as interações de feedback com o usuário, como confirmações ou alertas de erro, são feitas por meio de AlertDialogs, garantindo uma comunicação direta e intuitiva durante o uso.
+- **Interação com o Usuário (AlertDialog, ListView):** O aplicativo oferece uma interface simples e funcional utilizando ListView para exibição dos contatos em formato de lista. Já as interações de feedback com o usuário, como confirmações ou alertas de erro, são feitas por meio de AlertDialogs, garantindo uma comunicação direta e intuitiva durante o uso
 
-- **Validações e Tratamento de Erros:** Foram implementadas validações para garantir que os dados inseridos estejam corretos, como verificação de campos vazios, formato de telefone e e-mail. 
+- **Validações e Tratamento de Erros:** Foram implementadas validações para garantir que os dados inseridos estejam corretos, como verificação de campos vazios, formato de telefone e e-mail
 
 ```java
 
@@ -66,6 +66,45 @@ Embora, na prática, tenha sido utilizada principalmente a separação entre Mod
 ```
 
 # Padrões de Projeto
+
+Durante o desenvolvimento deste projeto, foram aplicados padrões de projeto para garantir uma melhor organização do código. O uso de padrões proporciona maior clareza na estrutura do código, além de permitir que diferentes partes do sistema evoluam de forma independente e sustentável. A seguir, são descritos os principais padrões de projeto adotados e sua aplicação prática dentro do sistema.
+
+## DAO (Data Access Object)
+
+O padrão DAO é responsável por encapsular o acesso ao banco de dados, fornecendo métodos de inserção, atualização, exclusão e consulta de contatos de forma segura e desacoplada. Além de organiza o código, facilita manutenção, protege o acesso ao banco, e separa responsabilidades (segue o princípio de responsabilidade única).
+
+```java
+
+@Dao
+public interface ContatoDAO {
+
+    @Insert
+    void addContato(Contato contato);
+
+    @Update
+    void atualizarContato(Contato contato);
+
+    @Delete
+    void excluirContato(Contato contato);
+
+    @Query("SELECT * FROM Contato WHERE id = :id")
+    Contato buscarPorId(int id);
+
+    @Query("SELECT * FROM Contato")
+    List<Contato> bucarTodosContatos();
+
+    @Query("SELECT * FROM Contato WHERE email = :email")
+    List<Contato> buscarPorEmail(String email);
+
+    @Query("SELECT * FROM Contato WHERE telefone = :telefone")
+    List<Contato> buscarPorTelefone(String telefone);
+
+    @Query("SELECT * FROM Contato WHERE nome = :nome")
+    List<Contato> buscarPorNome(String nome);
+
+}
+
+```
 
 ## Factory
 O padrão Factory foi utilizado para centralizar a criação de objetos de contato no projeto. Com ele, encapsulamos a lógica de instanciamento de um novo contato, garantindo que todos sejam criados de forma padronizada. Isso facilita futuras alterações na estrutura dos objetos, já que qualquer mudança precisa ser feita apenas na "fábrica". Além disso, esse padrão melhora a organização do código, separando a responsabilidade da criação dos objetos da lógica de exibição e interação da interface.
@@ -118,7 +157,24 @@ public class ContatoFactory {
     }
 }
 ```
+## Builder
 
+O Builder é um padrão de projeto criacional, servindo para construir objetos complexos passo a passo, sem precisar criar vários construtores ou deixar o código confuso. Em vez de passar diversos parâmetros dentro do construtor ou criar várias versões do objeto, o Builder permite montar o objeto configurando cada parte separadamente. Portanto na aplicação, o Builder está sendo utilizado na construção dos objetos `AlertDialog`, permitindo configurar e exibir as mensagens de alerta de forma clara e fluente, sem a necessidade de múltiplos construtores. Essa abordagem facilita a leitura do código e a criação de diferentes tipos de `AlertDialogs` com flexibilidade.
+
+```java
+
+public class MensagemBuilder {
+
+    public static void mostrarAlerta(Context context, String mensagem) {
+        new AlertDialog.Builder(context)
+                .setMessage(mensagem)
+                .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
+}
+
+```
 
 ## Adapter
 O padrão Adapter foi utilizado no projeto para **adaptar a lista de objetos do tipo `Contato` e transformá-los em itens visuais para exibição na interface**, especificamente na `ListView`. Através de um `ContatoAdapter` customizado, conseguimos criar um layout personalizado para cada item da lista, tornando possível controlar como cada nome, telefone e email é exibido. Essa separação entre dados e apresentação melhora a legibilidade e manutenibilidade do código, além de seguir o princípio de responsabilidade única. Esse padrão é essencial em projetos Android que trabalham com listas dinâmicas e bancos de dados.
@@ -152,7 +208,6 @@ public class ContatoAdapter extends ArrayAdapter<Contato> {
 }
 ```
 
-
 ## Strategy
 O padrão Strategy foi utilizado no projeto para **definir uma forma flexível de buscar contatos na agenda**. Atualmente, foi implementada apenas a busca por nome, através da estratégia `BuscarPorNome`, mas o sistema já está estruturado para receber outras estratégias de busca no futuro (como por telefone ou email). Cada lógica de busca é encapsulada em uma classe que implementa a interface `BuscaStrategy`. Essa organização permite que novas formas de busca sejam adicionadas sem alterar o funcionamento das existentes, seguindo o **Open/Closed Principle** e facilitando a expansão e manutenção do projeto.
 ```java
@@ -179,19 +234,156 @@ public class BuscarPorNome implements BuscaStrategy {
 }
 ```
 
-* _Descreva cada padrão de projeto utilizado no contexto do software_
-  _* Para cada padrão de projeto utilizado, forneça um snippet (trecho de código) que o utiliza_
+## Singleton
 
-3. Princípios de Projeto
+O padrão Singleton garante que exista apenas uma única instância de uma classe durante todo o ciclo de vida da aplicação, controlando seu acesso de forma global. No projeto, o Singleton foi aplicado à classe `BancoDados`, assegurando que apenas uma instância do banco de dados seja criada. Essa abordagem evita a criação redundante de conexões com o Room, economiza memória, previne conflitos de acesso concorrente e melhora o desempenho geral do aplicativo. A criação e o gerenciamento da instância são controlados pelo método `getInstance(Context context)`, enquanto o método `getBancoDados()` disponibiliza a instância para o restante do sistema de forma segura e eficiente.
+
+```java
+
+public class Singleton {
+
+    private static Singleton singleton;
+    private BancoDados bancoDados;
+
+    private Singleton(Context context){
+        bancoDados = Room.databaseBuilder(context, BancoDados.class, "agenda").build();
+    }
+
+    public static synchronized Singleton getInstance(Context context){
+        if (singleton == null)
+            singleton = new Singleton(context);
+        return singleton;
+    }
+
+    public BancoDados getBancoDados(){
+        return bancoDados;
+    }
+
+}
+
+```
+Em suma, o Singleton basicamente faz esse processo:
+
+```
+[ App pede o banco ]
+        ↓
+[ Singleton verifica: já existe? ]
+        ↓
+[ Se não → cria ]
+[ Se sim  → devolve a instância existente ]
+        ↓
+[ App usa o banco ]
+
+```
+
+# Princípios de Projeto
+
+Princípios de Projeto são regras e boas práticas que ajudam a escrever um código mais limpo, organizado, reutilizável e fácil de manter. Eles servem como guias de arquitetura e estruturação para que um sistema seja bem construído desde o início, evitando problemas como código confuso, difícil de testar, cheio de repetições ou difícil de evoluir.
+
+  * :warning: EXCLUIR DEPOIS :warning:
   * Descreva cada princípio de projeto utilizado no contexto do software
   * Para cada princípio de projeto utilizado, forneça um snippet (trecho de código) que o utiliza
-4. Framework (Opcional)
+  * :warning: EXCLUIR DEPOIS :warning:
+
+## S - Single Responsability Principle
+
+:exploding_head: :exclamation: :exclamation: COMMENTA AQUI QUE PRATICAMENTE O PROJETO TODO IMPLEMENTA ISSO DAQUI NENHUMA CLASSE TÁ FAZENDO MAIS DE UMA FUNÇÃO EU ACHO VE COM O GPT :exploding_head: :exclamation: :exclamation:
+
+## O - Open/Closed Principle
+
+## D - Dependency Inversion Principle
+
+O Princípio da Inversão de Dependência é um dos princípios do SOLID, e diz que "Módulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender de abstrações.", ou seja, em vez de uma classe depender diretamente de outra implementação concreta, ela deve depender de uma interface (ou abstração), isso facilita testes, manutenção e troca de componentes sem quebrar o sistema.
+
+
+O Dependency Inversion Principle foi aplicado no projeto tanto no mecanismo de buscas quanto no acesso a dados.
+Na busca de contatos, o sistema depende da abstração BuscaStrategy, permitindo alternar entre diferentes estratégias sem impactar a lógica principal.
+
+```java
+
+public interface BuscaStrategy {
+    List<Contato> buscar(List<Contato> contato, String termo);
+}
+
+```
+
+No acesso ao banco, a classe `BancoDados` interage apenas com a interface `ContatoDAO`, enquanto a implementação concreta (`ContatoDAO_Impl`) é gerada automaticamente pelo Room, mantendo a separação entre abstração e implementação. `ContatoDAO_Impl` é uma classe gerada automaticamente pelo Room (a biblioteca de persistência do Android) em tempo de compilação. Ela usa @Dao para marcar a interface `ContatoDAO`, define métodos anotados com @Insert, @Update, @Delete, @Query, o Room lê a interface `ContatoDAO` e gera uma implementação real que conecta o código com o banco de dados `SQLite`.
+
+```java
+
+@Database(entities = {Contato.class}, version = 1)
+public abstract class BancoDados extends RoomDatabase {
+    public abstract ContatoDAO contatoDAO();
+}
+
+@Dao
+public interface ContatoDAO {
+
+    @Insert
+    void addContato(Contato contato);
+
+    @Update
+    void atualizarContato(Contato contato);
+
+    @Delete
+    void excluirContato(Contato contato);
+
+    @Query("SELECT * FROM Contato WHERE id = :id")
+    Contato buscarPorId(int id);
+
+    @Query("SELECT * FROM Contato")
+    List<Contato> bucarTodosContatos();
+
+    @Query("SELECT * FROM Contato WHERE email = :email")
+    List<Contato> buscarPorEmail(String email);
+
+    @Query("SELECT * FROM Contato WHERE telefone = :telefone")
+    List<Contato> buscarPorTelefone(String telefone);
+
+    @Query("SELECT * FROM Contato WHERE nome = :nome")
+    List<Contato> buscarPorNome(String nome);
+
+}
+
+```
+
+Essa abordagem reforça o baixo acoplamento e aumenta a flexibilidade e a testabilidade do sistema.
+
+# :warning: Framework (Opcional) - NÃO TEM PODE EXCLUIR :warning:
   * Apresente o framework utilizado
 *   Descreva por que decidiu-se utilizar tal framework
 *   Apresente um trecho de código que ilustre o framework utilizado
 *   Descreva vantagens e desvantagens aprendidas com a utilização do framework
-5. Conclusão
-* Lições aprendidas com o trabalho em termos de práticas de bons projetos de software
-*   Dificuldades encontradas
-6. Autores
- * Listar os nomes dos integrantes do grupo
+
+# Conclusão
+
+O desenvolvimento deste projeto permitiu colocar em prática diversos conceitos essenciais de programação orientada a objetos, com foco na aplicação de boas práticas de projeto, estrutura em camadas (MVC) e uso de padrões e princípios de projeto. Ao longo dessa jornada, foram aprendidas diversas lições, tais como:
+
+- Separação de responsabilidades (com o padrão MVC) é fundamental para manter o código organizado, escalável e fácil de manter
+- Padrões de projeto não são apenas teóricos, eles ajudam de forma concreta a estruturar melhor o código e resolver problemas recorrentes com soluções reutilizáveis
+- A importância de usar abstrações, como interfaces, para evitar acoplamento entre camadas e permitir mudanças futuras com o mínimo de impacto
+- Gerenciar threads corretamente, como ExecutorService que foi essencial para garantir a fluidez da interface e evitar erros
+- O uso de Room que simplificou bastante o acesso ao banco de dados, e mostrou como DAO + Singleton facilitam a persistência e controle de dados
+
+Embora o projeto tenha sido concluído com sucesso e tenha proporcionado uma rica experiência prática, algumas dificuldades foram encontradas ao longo do processo, exigindo atenção extra e aprendizado contínuo. Algumas das dificuldades foram:
+
+- Configuração correta do Room e do Banco de Dados:
+
+  * Inicialmente, houve dificuldades em lidar com o erro `"Cannot access database on the main thread"`, exigindo o uso do `ExecutorService` para realizar operações de banco em background, respeitando as boas práticas do Android
+
+  * Compreender a necessidade do `Singleton` para gerenciar a instância única do banco (`BancoDados`) também foi um desafio, no que se refere a implementação do padrão.
+
+- Gerenciamento de Threads e Atualização de UI:
+
+  * Garantir que as operações de banco fossem feitas em segundo plano (background thread), mas que os componentes da interface (como `AlertDialog` e `ListView`) fossem atualizados apenas na thread principal, exigiu atenção especial no uso correto do `Handler` e do `runOnUiThread`. 
+
+  * Erros como `Can't create handler inside thread` surgiram, exigindo entendimento mais profundo sobre o ciclo de vida das threads no Android.
+
+- ADICIONA SUAS DIFICULDADES AQUI KAIIOOOOOOOOO
+
+No geral, as dificuldades encontradas decorreram principalmente da falta de familiaridade inicial com padrões de projeto, estruturas e recursos específicos do Android. No entanto, ao longo do desenvolvimento, esses obstáculos serviram como oportunidade de aprendizado prático. Com isso, foi possível aprofundar o conhecimento em princípios e padrões de projeto, gerenciamento de threads e manipulação de banco de dados com Room. O projeto, portanto, não apenas resultou em uma aplicação funcional, mas também proporcionou uma base sólida para o desenvolvimento Android. Além disso, sua estrutura organizada facilita futuras extensões ou modificações no sistema, tornando ele mais sustentável e escalável a longo prazo.
+
+# Autores
+
+- Kaio Máximo ([LinkedIn](https://www.linkedin.com/in/kaiomaximo/))
+- Thomaz Otávio ([LinkedIn](https://www.linkedin.com/in/isadorapmmartins/))
