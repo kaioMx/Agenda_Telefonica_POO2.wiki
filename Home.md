@@ -8,7 +8,7 @@ O sistema consiste em uma agenda de contatos no ambiente Android, permitindo ao 
 - Visualizar informações detalhadas de cada contato,
 - Editar dados de contatos já existentes,
 - Excluir contatos indesejados,
-- Pesquisar contatos dinamicamente por nome, telefone ou e-mail, ARRUMA AQUI KAIÃO 
+- Pesquisar contatos de maneira ordenada estabelecendo uma estratégia que possa ser, nome , telefone ou e-mail.
 - Atualizar a lista de contatos na tela.
 
 Além disso, todas as operações de banco de dados são realizadas utilizando a biblioteca Room de forma segura, garantindo a performance e fluidez do aplicativo.
