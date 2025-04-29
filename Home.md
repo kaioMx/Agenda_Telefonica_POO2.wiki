@@ -22,8 +22,8 @@ Dessa forma, o Room torna-se uma solução mais viável, prática e eficiente pa
   * (Opcional) Coloque alguns prints das telas do sistema
 DICA: Crie uma logo para seu sistema e adicione nesta seção. A imagem enriquece a identidade do sistema e a própria documentação.
 # 2. Padrões de Projeto
-  * Descreva cada padrão de projeto utilizado no contexto do software
-  * Para cada padrão de projeto utilizado, forneça um snippet (trecho de código) que o utiliza
+  * _Descreva cada padrão de projeto utilizado no contexto do software_
+  _* Para cada padrão de projeto utilizado, forneça um snippet (trecho de código) que o utiliza_
 
 ## Factory
 O padrão Factory foi utilizado para centralizar a criação de objetos de contato no projeto. Com ele, encapsulamos a lógica de instanciamento de um novo contato, garantindo que todos sejam criados de forma padronizada. Isso facilita futuras alterações na estrutura dos objetos, já que qualquer mudança precisa ser feita apenas na "fábrica". Além disso, esse padrão melhora a organização do código, separando a responsabilidade da criação dos objetos da lógica de exibição e interação da interface.
