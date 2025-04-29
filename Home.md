@@ -385,5 +385,5 @@ No geral, as dificuldades encontradas decorreram principalmente da falta de fami
 
 # Autores
 
-- Kaio Máximo ([LinkedIn](https://www.linkedin.com/in/kaiomaximo/))
-- Thomaz Otávio ([LinkedIn](https://www.linkedin.com/in/isadorapmmartins/))
+- Kaio Máximo
+- Thomaz Otávio
