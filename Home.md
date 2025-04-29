@@ -21,9 +21,16 @@ Dessa forma, o Room torna-se uma solução mais viável, prática e eficiente pa
   * Apresente uma motivação para o software desenvolvido: por que você escolheu desenvolver este software?
   * (Opcional) Coloque alguns prints das telas do sistema
 DICA: Crie uma logo para seu sistema e adicione nesta seção. A imagem enriquece a identidade do sistema e a própria documentação.
-2. Padrões de Projeto
+# 2. Padrões de Projeto
   * Descreva cada padrão de projeto utilizado no contexto do software
   * Para cada padrão de projeto utilizado, forneça um snippet (trecho de código) que o utiliza
+
+## * Factory
+O padrão Factory foi utilizado para centralizar a criação de objetos de contato no projeto. Com ele, encapsulamos a lógica de instanciamento de um novo contato, garantindo que todos sejam criados de forma padronizada. Isso facilita futuras alterações na estrutura dos objetos, já que qualquer mudança precisa ser feita apenas na "fábrica". Além disso, esse padrão melhora a organização do código, separando a responsabilidade da criação dos objetos da lógica de exibição e interação da interface.
+![image](https://github.com/user-attachments/assets/c05ae363-4164-49b9-8ef5-7c49b0ca89cb)
+
+
+
 3. Princípios de Projeto
   * Descreva cada princípio de projeto utilizado no contexto do software
   * Para cada princípio de projeto utilizado, forneça um snippet (trecho de código) que o utiliza
