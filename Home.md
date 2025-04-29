@@ -28,12 +28,86 @@ DICA: Crie uma logo para seu sistema e adicione nesta seção. A imagem enriquec
 ## Factory
 O padrão Factory foi utilizado para centralizar a criação de objetos de contato no projeto. Com ele, encapsulamos a lógica de instanciamento de um novo contato, garantindo que todos sejam criados de forma padronizada. Isso facilita futuras alterações na estrutura dos objetos, já que qualquer mudança precisa ser feita apenas na "fábrica". Além disso, esse padrão melhora a organização do código, separando a responsabilidade da criação dos objetos da lógica de exibição e interação da interface.
 
-<img src= "https://github.com/user-attachments/assets/c05ae363-4164-49b9-8ef5-7c49b0ca89cb" width="800"> 
+```java
+public class ContatoFactory {
+
+    public enum ResultadoCriacao {
+        NOME_INVALIDO,
+        TELEFONE_INVALIDO,
+        EMAIL_INVALIDO,
+        SUCESSO
+    }
+
+    public static ResultadoCriacao criarContato(String nome, String telefone, String email, BancoDados bd, Runnable callback) {
+
+        if (isNullOrEmpty(nome) || isNullOrEmpty(telefone) || isNullOrEmpty(email)){
+            return ResultadoCriacao.NOME_INVALIDO;
+        } else if (validaTelefone(telefone)) {
+            return ResultadoCriacao.TELEFONE_INVALIDO;
+        } else if (!validaEmail(email)) {
+            return ResultadoCriacao.EMAIL_INVALIDO;
+        } else {
+            Contato novoContato = new Contato(nome, telefone, email);
+
+            Executors.newSingleThreadExecutor().execute(() -> {
+                bd.contatoDAO().addContato(novoContato);
+
+                if (callback != null) {
+                    callback.run();
+                }
+            });
+
+            return ResultadoCriacao.SUCESSO;
+        }
+    }
+
+    private static boolean isNullOrEmpty(String string){
+        return string == null || string.isEmpty();
+    }
+
+    private static boolean validaTelefone(String telefone){
+        int qtd = telefone.length();
+        return qtd != 14 || telefone.charAt(4) != '9';
+    }
+
+    private static boolean validaEmail(String email){
+        return Patterns.EMAIL_ADDRESS.matcher(email).matches();
+    }
+}
+```
 
 
 ## Adapter
 O padrão Adapter foi utilizado no projeto para **adaptar a lista de objetos do tipo `Contato` e transformá-los em itens visuais para exibição na interface**, especificamente na `ListView`. Através de um `ContatoAdapter` customizado, conseguimos criar um layout personalizado para cada item da lista, tornando possível controlar como cada nome, telefone e email é exibido. Essa separação entre dados e apresentação melhora a legibilidade e manutenibilidade do código, além de seguir o princípio de responsabilidade única. Esse padrão é essencial em projetos Android que trabalham com listas dinâmicas e bancos de dados.
-<img src= "https://github.com/user-attachments/assets/21c79759-23ba-4493-a42f-7cdce50b625b" width="600"> 
+
+```java
+public class ContatoAdapter extends ArrayAdapter<Contato> {
+
+    public ContatoAdapter(Context context, List<Contato> contatos) {
+        super(context, 0, contatos);
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        Contato contato = getItem(position);
+
+        if (convertView == null) {
+            convertView = LayoutInflater.from(getContext())
+                .inflate(R.layout.item_contato, parent, false);
+        }
+
+        TextView nome = convertView.findViewById(R.id.textNome);
+        TextView telefone = convertView.findViewById(R.id.textTelefone);
+        TextView email = convertView.findViewById(R.id.textEmail);
+
+        nome.setText(contato.getNome());
+        telefone.setText(contato.getTelefone());
+        email.setText(contato.getEmail());
+
+        return convertView;
+    }
+}
+```
 
 
 ## Strategy
