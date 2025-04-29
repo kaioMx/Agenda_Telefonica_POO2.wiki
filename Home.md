@@ -1,10 +1,13 @@
-# Introdução (Home)
+# Introdução
 
 <img src="https://github.com/kaioMx/Agenda_Telefonica_POO2/blob/main/img/agenda.jpg" width="300"> 
 
 `Nobre Agenda` é um projeto desenvolvido para a disciplina de Programação Orientada a Objetos II (POO2), com o objetivo de consolidar e aplicar os conceitos aprendidos ao longo da matéria em um projeto prático.
 O sistema consiste em uma agenda de contatos no ambiente Android, permitindo ao usuário:
 - Adicionar novos contatos,
+
+<img src="https://github.com/kaioMx/Agenda_Telefonica_POO2/blob/main/img/Main.png" height="300">
+
 - Visualizar informações detalhadas de cada contato,
 - Editar dados de contatos já existentes,
 - Excluir contatos indesejados,
@@ -21,7 +24,7 @@ Dessa forma, o Room torna-se uma solução mais viável, prática e eficiente pa
   * Apresente uma motivação para o software desenvolvido: por que você escolheu desenvolver este software?
   * (Opcional) Coloque alguns prints das telas do sistema
 DICA: Crie uma logo para seu sistema e adicione nesta seção. A imagem enriquece a identidade do sistema e a própria documentação.
-# 2. Padrões de Projeto
+# Padrões de Projeto
   * _Descreva cada padrão de projeto utilizado no contexto do software_
   _* Para cada padrão de projeto utilizado, forneça um snippet (trecho de código) que o utiliza_
 
