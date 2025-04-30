@@ -280,18 +280,14 @@ Em suma, o Singleton basicamente faz esse processo:
 
 # Princípios de Projeto
 
-Princípios de Projeto são regras e boas práticas que ajudam a escrever um código mais limpo, organizado, reutilizável e fácil de manter. Eles servem como guias de arquitetura e estruturação para que um sistema seja bem construído desde o início, evitando problemas como código confuso, difícil de testar, cheio de repetições ou difícil de evoluir.
 
-  * :warning: EXCLUIR DEPOIS :warning:
-  * Descreva cada princípio de projeto utilizado no contexto do software
-  * Para cada princípio de projeto utilizado, forneça um snippet (trecho de código) que o utiliza
-  * :warning: EXCLUIR DEPOIS :warning:
 
 ## S - Single Responsability Principle
 
-:exploding_head: :exclamation: :exclamation: COMMENTA AQUI QUE PRATICAMENTE O PROJETO TODO IMPLEMENTA ISSO DAQUI NENHUMA CLASSE TÁ FAZENDO MAIS DE UMA FUNÇÃO EU ACHO VE COM O GPT :exploding_head: :exclamation: :exclamation:
+Cada classe no projeto possui uma única responsabilidade clara. Por exemplo, o Adapter é responsável apenas por exibir os dados na interface; a classe DAO trata exclusivamente da comunicação com o banco de dados; e as Activities são responsáveis apenas pela lógica de interação com o usuário. Isso facilita a manutenção e a escalabilidade do código, já que cada parte tem uma função bem definida e isolada.
 
 ## O - Open/Closed Principle
+O projeto é estruturado de forma que as classes estão abertas para extensão, mas fechadas para modificação. Por exemplo, a lógica de ordenação de contatos pode ser facilmente estendida com diferentes estratégias, sem alterar o código existente do Adapter. Isso é possível porque usamos abstrações (como interfaces) que permitem adicionar novas funcionalidades sem quebrar as já implementadas.
 
 ## D - Dependency Inversion Principle
 
@@ -351,11 +347,6 @@ public interface ContatoDAO {
 
 Essa abordagem reforça o baixo acoplamento e aumenta a flexibilidade e a testabilidade do sistema.
 
-# :warning: Framework (Opcional) - NÃO TEM PODE EXCLUIR :warning:
-  * Apresente o framework utilizado
-*   Descreva por que decidiu-se utilizar tal framework
-*   Apresente um trecho de código que ilustre o framework utilizado
-*   Descreva vantagens e desvantagens aprendidas com a utilização do framework
 
 # Conclusão
 
@@ -380,8 +371,11 @@ Embora o projeto tenha sido concluído com sucesso e tenha proporcionado uma ric
   * Garantir que as operações de banco fossem feitas em segundo plano (background thread), mas que os componentes da interface (como `AlertDialog` e `ListView`) fossem atualizados apenas na thread principal, exigiu atenção especial no uso correto do `Handler` e do `runOnUiThread`. 
 
   * Erros como `Can't create handler inside thread` surgiram, exigindo entendimento mais profundo sobre o ciclo de vida das threads no Android.
+- Escolhas dos Padrões:
 
-- ADICIONA SUAS DIFICULDADES AQUI KAIIOOOOOOOOO
+Uma das principais dificuldades foi pensar na combinação de padrões de projeto que realmente tivessem uma sinergia funcional dentro da proposta da aplicação. Não bastava apenas aplicar os padrões isoladamente — o desafio maior foi garantir que eles conversassem entre si de forma harmônica, respeitando os princípios de coesão, responsabilidade única e flexibilidade de extensão. Isso exigiu uma visão mais estratégica do design do sistema, indo além da implementação técnica, e buscando uma estrutura que fosse escalável e fácil de manter.
+
+
 
 No geral, as dificuldades encontradas decorreram principalmente da falta de familiaridade inicial com padrões de projeto, estruturas e recursos específicos do Android. No entanto, ao longo do desenvolvimento, esses obstáculos serviram como oportunidade de aprendizado prático. Com isso, foi possível aprofundar o conhecimento em princípios e padrões de projeto, gerenciamento de threads e manipulação de banco de dados com Room. O projeto, portanto, não apenas resultou em uma aplicação funcional, mas também proporcionou uma base sólida para o desenvolvimento Android. Além disso, sua estrutura organizada facilita futuras extensões ou modificações no sistema, tornando ele mais sustentável e escalável a longo prazo.
 
