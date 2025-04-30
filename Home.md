@@ -373,7 +373,7 @@ Embora o projeto tenha sido concluído com sucesso e tenha proporcionado uma ric
   * Erros como `Can't create handler inside thread` surgiram, exigindo entendimento mais profundo sobre o ciclo de vida das threads no Android.
 - Escolhas dos Padrões:
 
-Uma das principais dificuldades foi pensar na combinação de padrões de projeto que realmente tivessem uma sinergia funcional dentro da proposta da aplicação. Não bastava apenas aplicar os padrões isoladamente — o desafio maior foi garantir que eles conversassem entre si de forma harmônica, respeitando os princípios de coesão, responsabilidade única e flexibilidade de extensão. Isso exigiu uma visão mais estratégica do design do sistema, indo além da implementação técnica, e buscando uma estrutura que fosse escalável e fácil de manter.
+ * Uma das principais dificuldades foi pensar na combinação de padrões de projeto que realmente tivessem uma sinergia funcional dentro da proposta da aplicação. Não bastava apenas aplicar os padrões isoladamente — o desafio maior foi garantir que eles conversassem entre si de forma harmônica, respeitando os princípios de coesão, responsabilidade única e flexibilidade de extensão. Isso exigiu uma visão mais estratégica do design do sistema, indo além da implementação técnica, e buscando uma estrutura que fosse escalável e fácil de manter.
 
 
 
