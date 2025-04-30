@@ -286,9 +286,74 @@ Princípios de Projeto são regras e boas práticas que ajudam a escrever um có
 
 Cada classe no projeto possui uma única responsabilidade clara. Por exemplo, o Adapter é responsável apenas por exibir os dados na interface; a classe DAO trata exclusivamente da comunicação com o banco de dados; e as Activities são responsáveis apenas pela lógica de interação com o usuário. Isso facilita a manutenção e a escalabilidade do código, já que cada parte tem uma função bem definida e isolada.
 
+No projeto, aplicamos esse princípio separando as responsabilidades de forma clara:
+
+- A `MainActivity` é responsável apenas pela **interface e interação do usuário**.
+- A lógica de busca foi isolada em classes que implementam a interface `BuscaStrategy`.
+- A manipulação dos dados da lista (exibição) ficou com o `ContatoAdapter`.
+
+A seguir, um exemplo de aplicação do SRP:
+
+```java
+// MainActivity: responsabilidade de controlar a tela principal
+public class MainActivity extends AppCompatActivity {
+    private EditText campoBusca;
+    private ListView listaContatos;
+    private ContatoAdapter adapter;
+    private List<Contato> contatos;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        campoBusca = findViewById(R.id.editTextSearch);
+        listaContatos = findViewById(R.id.listaContatos);
+
+        contatos = ContatoRepository.getContatos(); // Simulação de repositório
+        adapter = new ContatoAdapter(this, contatos);
+        listaContatos.setAdapter(adapter);
+    }
+}
+```
+
 ## O - Open/Closed Principle
 O projeto é estruturado de forma que as classes estão abertas para extensão, mas fechadas para modificação. Por exemplo, a lógica de ordenação de contatos pode ser facilmente estendida com diferentes estratégias, sem alterar o código existente do Adapter. Isso é possível porque usamos abstrações (como interfaces) que permitem adicionar novas funcionalidades sem quebrar as já implementadas.
 
+```java
+// Interface de busca (abstração)
+public interface BuscaStrategy {
+    List<Contato> buscar(List<Contato> contato, String termo);
+}
+
+// Implementação concreta: busca por nome
+public class BuscarPorNome implements BuscaStrategy {
+    @Override
+    public List<Contato> buscar(List<Contato> contato, String termo) {
+        List<Contato> resultado = new ArrayList<>();
+        for (Contato contatos : contato) {
+            if (contatos.getNome().toLowerCase().contains(termo.toLowerCase())) {
+                resultado.add(contatos);
+            }
+        }
+        return resultado;
+    }
+}
+
+// Outra possível implementação: busca por telefone
+public class BuscarPorTelefone implements BuscaStrategy {
+    @Override
+    public List<Contato> buscar(List<Contato> contato, String termo) {
+        List<Contato> resultado = new ArrayList<>();
+        for (Contato contatos : contato) {
+            if (contatos.getTelefone().contains(termo)) {
+                resultado.add(contatos);
+            }
+        }
+        return resultado;
+    }
+}
+```
 ## D - Dependency Inversion Principle
 
 O Princípio da Inversão de Dependência é um dos princípios do SOLID, e diz que "Módulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender de abstrações.", ou seja, em vez de uma classe depender diretamente de outra implementação concreta, ela deve depender de uma interface (ou abstração), isso facilita testes, manutenção e troca de componentes sem quebrar o sistema.
